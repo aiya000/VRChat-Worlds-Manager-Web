@@ -60,6 +60,15 @@ export const metadata: Metadata = {
   verification: {
     google: 'F0K7K2bqSmwGscKVE1YWHcmyAwfEWD0Nf3Yb2Rba7SQ',
   },
+  // The same pages answer at `pages.dev` and `develop.vrcww.com` too. Without
+  // a canonical, Google picked the `pages.dev` copy as the original, and listed
+  // it above `vrcww.com` in search results.
+  //
+  // `./` is resolved against each page's own path, not this layout's, so every
+  // page points at itself on `vrcww.com`.
+  alternates: {
+    canonical: './',
+  },
 }
 
 export default function RootLayout({
